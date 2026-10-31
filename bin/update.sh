@@ -381,9 +381,19 @@ function wpuplugincreator_update_gitignore() {
         touch ".gitignore";
     fi;
 
-    if ! grep -q "mo.php" ".gitignore"; then
-        echo "*.mo.php" >> ".gitignore";
-    fi
+    local _ignored_strings="node_modules vendor .DS_Store"
+    for _string in ${_ignored_strings}; do
+        if ! grep -q "$_string" ".gitignore"; then
+            echo "$_string" >> ".gitignore";
+        fi;
+    done;
+
+    local _ignored_extensions="mo.php"
+    for ext in ${_ignored_extensions}; do
+        if ! grep -q "$ext" ".gitignore"; then
+            echo "*.$ext" >> ".gitignore";
+        fi
+    done;
 }
 
 ###################################

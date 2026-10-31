@@ -40,3 +40,4 @@ unset -f wpuplugincreator__bump_version;
 unset -v wpuplugincreator__translation_string;
 unset -v wpuplugincreator__translation_file;
 unset -v wpuplugincreator__translation_dir;
+unset -v wpuplugincreator__create_lang_dir;

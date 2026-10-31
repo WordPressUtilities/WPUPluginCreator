@@ -7,9 +7,13 @@
 plugin_id=$(wpuplugincreator_get_plugin_id);
 wpuplugincreator__translation_dir="${_PLUGIN_DIR}lang/";
 if [ ! -d "${wpuplugincreator__translation_dir}" ]; then
-    echo '- Translation directory not found.';
-    return;
+    wpuplugincreator__create_lang_dir=$(bashutilities_get_yn "- Translation directory not found. Do you want to create it ?" 'y');
+    if [[ "${wpuplugincreator__create_lang_dir}" != 'y' ]]; then
+        return;
+    fi;
+    mkdir "${wpuplugincreator__translation_dir}";
 fi;
+wpuplugincreator_protect_dir "${wpuplugincreator__translation_dir}";
 
 if [[ ! -z "${2}" ]]; then
     translation_lang="${2}";
