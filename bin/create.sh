@@ -25,7 +25,8 @@ if [[ -f "${_PLUGIN_FILE}" ]];then
 fi;
 
 if [[ "${need_repository}" == 'y' ]];then
-    $(cd "${_PLUGIN_DIR}";git init);
+    git -C "${_PLUGIN_DIR}" init;
+    wpuplugincreator_create_gitignore;
 fi;
 
 . "${_SOURCEDIR}bin/create/file.sh";

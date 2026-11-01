@@ -3,6 +3,7 @@
 # Clear all functions
 unset -f wpuplugincreator_add_dependency;
 unset -f wpuplugincreator_create_github_actions;
+unset -f wpuplugincreator_create_gitignore;
 unset -f wpuplugincreator_create_inc;
 unset -f wpuplugincreator_find_folder;
 unset -f wpuplugincreator_get_github_repo_url;
@@ -25,7 +26,6 @@ unset -f wpuplugincreator_update_dependency;
 unset -f wpuplugincreator_update_check_github_actions;
 unset -f wpuplugincreator_update_github_actions;
 unset -f wpuplugincreator_update_github_actions_file;
-unset -f wpuplugincreator_update_gitignore;
 unset -f wpuplugincreator_update_license;
 unset -f wpuplugincreator_update_main_file_version_replace;
 unset -f wpuplugincreator_update_main_file;

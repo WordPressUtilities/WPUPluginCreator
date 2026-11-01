@@ -369,34 +369,6 @@ function wpuplugincreator_update_add_abspath_protection() {
 
 
 ###################################
-## Check .gitignore
-###################################
-
-function wpuplugincreator_update_gitignore() {
-    if [[ ! -f ".git/config" && ! -f ".git" && ! -d ".git" ]];then
-        return 0;
-    fi;
-
-    if [[ ! -f ".gitignore" ]];then
-        touch ".gitignore";
-    fi;
-
-    local _ignored_strings="node_modules vendor .DS_Store"
-    for _string in ${_ignored_strings}; do
-        if ! grep -q "$_string" ".gitignore"; then
-            echo "$_string" >> ".gitignore";
-        fi;
-    done;
-
-    local _ignored_extensions="mo.php"
-    for ext in ${_ignored_extensions}; do
-        if ! grep -q "$ext" ".gitignore"; then
-            echo "*.$ext" >> ".gitignore";
-        fi
-    done;
-}
-
-###################################
 ## Check translations
 ###################################
 
@@ -499,7 +471,7 @@ wpuplugincreator_update_license;
 wpuplugincreator_update_protect;
 wpuplugincreator_update_check_code;
 wpuplugincreator_update_add_abspath_protection;
-wpuplugincreator_update_gitignore;
+wpuplugincreator_create_gitignore;
 wpuplugincreator_update_check_unescaped_translations;
 wpuplugincreator_update_translations;
 wpuplugincreator_update_check_github_actions;

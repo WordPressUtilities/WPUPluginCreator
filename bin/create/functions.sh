@@ -231,3 +231,27 @@ function wpuplugincreator_get_plugin_id(){
     read -p "- Plugin main file not found. Please provide the plugin id (folder name) : " _plugin_id;
     echo "${_plugin_id}";
 }
+
+function wpuplugincreator_create_gitignore(){
+    local _dir="${_PLUGIN_DIR:-./}";
+    local _file="${_dir}.gitignore";
+    local _entries=("node_modules" "vendor" ".DS_Store" "*.mo.php");
+    if [[ ! -e "${_dir}.git" ]];then
+        return 0;
+    fi;
+
+    if [[ ! -f "${_file}" ]];then
+        touch "${_file}";
+    fi;
+
+    # Avoid appending to an unterminated last line
+    if [[ -s "${_file}" && -n "$(tail -c1 "${_file}")" ]];then
+        echo >> "${_file}";
+    fi;
+
+    for _entry in "${_entries[@]}"; do
+        if ! grep -qxF "${_entry}" "${_file}"; then
+            echo "${_entry}" >> "${_file}";
+        fi;
+    done;
+}
