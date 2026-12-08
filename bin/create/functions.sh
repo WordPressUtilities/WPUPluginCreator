@@ -255,3 +255,24 @@ function wpuplugincreator_create_gitignore(){
         fi;
     done;
 }
+
+###################################
+## Tested up to
+###################################
+
+function wpuplugincreator_update_tested_up_to(){
+    local _plugin_file="${1}";
+    local _current=$(bashutilities_search_extract_file "Tested up to:" "" "${_plugin_file}");
+    local _required=$(bashutilities_search_extract_file "Requires at least:" "" "${_plugin_file}");
+    local _local=$(wpuplugincreator_wpcli_command core version 2>/dev/null | cut -d. -f1,2);
+    local _target=$(printf '%s\n' "${_current}" "${_required}" "${_local}" | grep . | sort -V | tail -1);
+    if [[ "${_target}" == "" || "${_target}" == "${_current}" ]]; then
+        return;
+    fi;
+    if [[ "${_current}" == "" ]]; then
+        bashutilities_add_before_marker "License:" "Tested up to: ${_target}" "${_plugin_file}";
+    else
+        bashutilities_sed "s#Tested up to: ${_current}#Tested up to: ${_target}#g" "${_plugin_file}";
+    fi;
+    echo "- Set 'Tested up to' to ${_target}.";
+}
