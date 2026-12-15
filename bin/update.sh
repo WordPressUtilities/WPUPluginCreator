@@ -294,7 +294,7 @@ function wpuplugincreator_update_protect(){
     local css_files;
 
     # Protect subdirectories
-    for _dir in {"src","inc","lang","vendor"}; do
+    for _dir in {"src","inc","lang","vendor","tests","bin"}; do
         wpuplugincreator_protect_dir "${_dir}";
     done;
 
@@ -355,7 +355,7 @@ function wpuplugincreator_update_add_abspath_protection() {
         -type d \( -name node_modules -o -name vendor -o -name .git \) -prune -o \
         -type f -name "*.php" -print | while read -r file; do
         # Check if the file does not contain "defined('ABSPATH')" or "wp-load.php" and contains more than a line
-        if ! grep -q "defined('ABSPATH')" "$file" && [ $(grep -c . "$file") -gt 1 ] && [[ "$file" != *"l10n.php" ]] && ! grep -q "wp-load.php" "$file"; then
+        if ! grep -q "defined('ABSPATH')" "$file" && [ $(grep -c . "$file") -gt 1 ] && [[ "$file" != *"l10n.php" ]] && ! grep -q "wp-load.php" "$file" && ! grep -qE 'extends \\?WP_UnitTestCase' "$file" && ! grep -qi "phpunitpolyfills" "$file"; then
             start_of_file=$(head -n 1 "$file");
             if [ "${start_of_file:0:5}" != '<?php' ]; then
                 bashutilities_insert_at_beginning "<?php defined('ABSPATH') || die; ?>" "$file";
