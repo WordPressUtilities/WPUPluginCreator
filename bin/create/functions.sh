@@ -56,6 +56,7 @@ function wpuplugincreator_create_github_actions(){
     local _remote_github;
     local _remote_github_base;
     local _new_action;
+    local _plugin_id=$(wpuplugincreator_get_plugin_id);
     if git remote get-url origin | grep -q github.com; then
         _hasgithub="1"
     else

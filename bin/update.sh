@@ -283,6 +283,29 @@ for i in "${_DEPENDENCY_LIST[@]}"; do
     wpuplugincreator_update_dependency "${i}";
 done;
 
+function wpuplugincreator_update_chartjs(){
+    local _chartjs_file="assets/${1}";
+    if [[ ! -f "${_chartjs_file}" ]];then
+        return 0;
+    fi;
+    bashutilities_message  "# Updating “${1}”." 'notice' 'nowarn';
+    local _chartjs_tmp="${_chartjs_file}.tmp";
+    if ! curl -fsSL "https://cdn.jsdelivr.net/npm/chart.js" --output "${_chartjs_tmp}" || [[ ! -s "${_chartjs_tmp}" ]];then
+        rm -f "${_chartjs_tmp}";
+        bashutilities_message "- “${1}” could not be downloaded." 'error';
+        return 0;
+    fi;
+    if cmp -s "${_chartjs_tmp}" "${_chartjs_file}";then
+        rm -f "${_chartjs_tmp}";
+        bashutilities_message  "- “${1}” is already up-to-date." 'success' 'nowarn';
+        return 0;
+    fi;
+    mv "${_chartjs_tmp}" "${_chartjs_file}";
+    bashutilities_message "- “${1}” has been updated !" 'success';
+}
+wpuplugincreator_update_chartjs "chart.js";
+wpuplugincreator_update_chartjs "chart.umd.min.js";
+
 
 ###################################
 ## Protection

@@ -14,7 +14,7 @@
         "no-undef": 1
     },
     "globals": {
-        "wpuplugincreatorpluginid_options": true,
+        "wpuplugincreatorpluginid_settings": true,
         "wp": true,
         "jQuery": true
     }
