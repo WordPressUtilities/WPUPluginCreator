@@ -97,8 +97,17 @@ function wpuplugincreator_create_github_actions(){
         local _js_file="${_PLUGIN_DIR}.github/workflows/js.yml";
         if [[ ! -f "${_js_file}" ]];then
             _new_action='1';
-            cp "${_TOOLSDIR}eslint.json" "${_PLUGIN_DIR}.eslintrc.json";
-            bashutilities_sed "s/wpuplugincreatorpluginid/${_plugin_id}/g" "${_PLUGIN_DIR}.eslintrc.json";
+            local _eslint_file="${_PLUGIN_DIR}.eslintrc.json";
+            local _eslint_old='';
+            if [[ -f "${_eslint_file}" ]];then
+                _eslint_old=$(cat "${_eslint_file}");
+            fi;
+            cp "${_TOOLSDIR}eslint.json" "${_eslint_file}";
+            bashutilities_sed "s/wpuplugincreatorpluginid/${_plugin_id}/g" "${_eslint_file}";
+            # Keep existing config values (globals, rules...) over the template
+            if [[ -n "${_eslint_old}" ]];then
+                php -r '$n=json_decode(file_get_contents($argv[1]),true);$o=json_decode($argv[2],true);if(is_array($n)&&is_array($o)){file_put_contents($argv[1],json_encode(array_replace_recursive($n,$o),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");}' "${_eslint_file}" "${_eslint_old}";
+            fi;
             cp "${_TOOLSDIR}github-actions-js.yml" "${_js_file}";
             bashutilities_sed "s/default_branch_name/${_default_branch_name}/g" "${_js_file}";
             echo '- Added JS github actions.';
